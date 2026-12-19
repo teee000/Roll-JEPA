@@ -1,4 +1,4 @@
-# Roll-JEPA — Temporally Factorized Latent Prediction for Robot Manipulation
+# Roll-JEPA
 
 <p align="center">
   <strong>Fan Yang</strong><sup>1</sup>, 
