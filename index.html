@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Roll-JEPA — Compressing the World Without Losing Control</title>
+<meta name="description" content="Roll-JEPA learns compact representations for robot manipulation. Compare 23–28M-parameter policies on five simulation benchmarks and two real-world precision tasks.">
+<meta property="og:title" content="Roll-JEPA — Compressing the World Without Losing Control">
+<meta property="og:description" content="Five simulation benchmarks, two real-world tasks and training on a single RTX 5090.">
+<meta property="og:image" content="assets/highlights.png">
+<meta property="og:image:alt" content="Roll-JEPA success rates and single-GPU training costs across five simulation benchmarks">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand.png" type="image/png">
+<link rel="preload" href="assets/flight.png" as="image">
+<link rel="preload" href="assets/type/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="attention.js" defer></script>
+<script src="media.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="gh" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .55a11.73 11.73 0 0 0-3.71 22.86c.58.11.8-.25.8-.56v-2.2c-3.26.71-3.95-1.38-3.95-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.79 2.75 1.28 3.41.98.1-.76.41-1.28.75-1.57-2.6-.3-5.34-1.3-5.34-5.8 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .99-.32 3.23 1.2a11.4 11.4 0 0 1 5.88 0c2.24-1.52 3.22-1.2 3.22-1.2.65 1.62.24 2.81.13 3.11.75.82 1.2 1.87 1.2 3.15 0 4.51-2.74 5.5-5.35 5.79.42.36.8 1.08.8 2.18v3.22c0 .31.21.68.81.56A11.73 11.73 0 0 0 12 .55Z"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-12 4h8m-8 4h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.88l13 8a1.04 1.04 0 0 1 0 1.76l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".7"/><path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="8.5"/><path d="M10 2h4M12 2v3m6.4 2 1.4-1.5M12 13.5l3.25-4"/></symbol>
+<symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.7"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M3.5 18a10 10 0 1 1 17 0H17M3.5 18H7m5-14v2m-7.4 1.8 1.9 1.5M12 15l6-7"/><circle cx="12" cy="15" r="1.8"/></symbol>
+</defs></svg>
+<a href="#main" class="skip">Skip to content</a>
+<header id="topbar">
+<div class="wrap header-row">
+<a class="brand" href="#overview" aria-label="Roll-JEPA home"><img width="48" height="40" src="assets/brand.png" alt=""><img width="114" height="20" src="assets/wordmark.svg" alt="Roll-JEPA"></a>
+<nav id="nav" aria-label="Main navigation"><a href="#overview" aria-current="location">Overview</a><a href="#efficiency">Efficiency</a><a href="#inspiration">Inspiration</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real-world">Real robot</a><a href="#demos">Demos</a><a href="#attention">Attention</a><a href="#analysis">Analysis</a></nav>
+<div class="nav-actions"><a class="git pill" href="https://github.com/teee000/Roll-JEPA" target="_blank" rel="noopener noreferrer"><svg><use href="#gh"/></svg>GitHub</a><button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><i></i><i></i></button></div>
+</div>
+</header>
+<main id="main">
+<section id="overview" aria-labelledby="site-name">
+<div class="hero">
+<div class="scene" aria-hidden="true"><img fetchpriority="high" width="1859" height="846" src="assets/flight.png" alt=""></div>
+<div class="wrap hero-shell">
+<div class="intro">
+<div class="kicker">Robot manipulation</div>
+<h1 id="site-name"><img src="assets/wordmark.svg" alt="Roll-JEPA" width="568" height="94"></h1>
+<p class="subtitle">Compressing the World<br>Without Losing Control</p>
+<p class="authors"><span>Fan Yang<sup>1</sup></span><span>Yuting Su<sup>1</sup></span><span>Yuncheng You<sup>1</sup></span><span>Zesen Gan<sup>2</sup></span><span>Fugui Fan<sup>1</sup></span><span>Ningyuan Zhao<sup>1</sup></span><span>Xiaobo Wang<sup>3</sup></span><span>Peiguang Jing<sup>1</sup></span></p>
+<p class="affiliation"><span><sup>1</sup>Tianjin University</span> <span><sup>2</sup>The Hong Kong University of Science and Technology</span><span><sup>3</sup>Shenzhen University of Advanced Technology</span></p>
+<div class="actions"><a href="assets/Roll-JEPA.pdf" aria-label="Read paper, research draft PDF" target="_blank" rel="noopener" class="pill filled"><svg><use href="#doc"/></svg>Paper draft</a><a class="pill watch" href="#demos"><svg><use href="#play"/></svg>Watch demos</a></div>
+</div>
+</div>
+</div>
+<div class="wrap metrics">
+<a href="#efficiency"><div><svg><use href="#chip"/></svg><strong>23–28<span>M</span></strong></div><p>Model parameters</p><small>5 simulation benchmarks</small></a>
+<a href="#efficiency"><div><svg><use href="#time"/></svg><strong>~2<span> h</span></strong></div><p>LIBERO training</p><small>Base · 1× RTX 5090</small></a>
+<a href="#efficiency"><div><svg><use href="#speed"/></svg><strong>4<span> ms</span></strong></div><p>Inference latency</p><small>LIBERO · 16 actions</small></a>
+<a href="#results" data-result="0"><div><svg><use href="#aim"/></svg><strong>97.3<span>%</span></strong></div><p>LIBERO success</p><small>Aug. · 1,946 / 2,000</small></a>
+<a href="#results" data-result="1"><div><svg><use href="#stack"/></svg><strong>86.1<span>%</span></strong></div><p>LIBERO-Plus success</p><small>Aug. · 8,635 / 10,030</small></a>
+</div>
+</section>
+<section class="chapter" id="efficiency">
+<div class="wrap">
+<div class="kicker">Efficiency</div>
+<div class="row-title"><h2>How far can a small policy go?</h2>
+<div class="switch" id="compare" role="group" aria-label="Chart metric"><button aria-pressed="true">Parameters</button><button aria-pressed="false">LIBERO</button><button aria-pressed="false">LIBERO-Plus</button></div></div>
+<div class="compare-area">
+<div class="chart" id="chart" role="group" aria-label="Parameter comparison by benchmark"></div>
+<div class="detail" id="comparison-details" aria-live="polite" aria-atomic="true">
+<div id="compare-title"></div>
+<strong id="ratio"></strong>
+<p id="explain"></p>
+<div id="pair-scores"></div>
+<p class="subtle" id="chart-note"></p>
+<a class="text-link" id="open-result" href="#results">View task results</a>
+</div>
+</div>
+<p class="source">Parameter counts are approximate. Ratios divide the reference size by the Roll-JEPA size. Training data and inputs vary across methods. <a href="assets/benchmark-overview.pdf" target="_blank" rel="noopener">Benchmark comparison (PDF)</a></p>
+<div class="costs">
+<div><h3>One GPU for 40 tasks</h3><p>The base LIBERO policy trains in about two hours on one RTX 5090 and reaches 96.7%. With augmentation, the same architecture reaches 97.3% on LIBERO and 86.1% on LIBERO-Plus.</p></div>
+<div><h3>4 ms per prediction</h3><p>On LIBERO, removing the training-only predictor and action projection leaves 19.88M parameters at inference. One forward pass produces 16 actions.</p></div>
+<div><h3>10.9 GB for bimanual training</h3><p>On RoboTwin 2.0, one RTX 5090 trains the 26M policy on 27,500 demonstrations in about 23 hours. It achieves 86.3% in clean scenes and 83.7% in randomized scenes.</p></div>
+</div>
+</div></section>
+<section class="chapter" id="inspiration">
+<div class="wrap split">
+<div class="neural">
+<img src="assets/flight.png" width="1859" height="846" loading="lazy" alt="An abstract dragonfly with two white and two orange wings">
+<div class="pairs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="diagram-caption">Eight pairs of target-selective neurons</div>
+</div>
+<div class="bio">
+<div class="kicker">Inspiration</div>
+<h2>What does a dragonfly need to see?</h2>
+<p>In one dragonfly visual pathway, <b>eight pairs of descending neurons</b> encode the direction of a moving target and relay it to the wing motor centers.</p>
+<p>This small part of a larger flight system inspired our question. <b>How much of a scene must a robot represent to act precisely?</b></p>
+<p class="source"><a href="https://doi.org/10.1073/pnas.1210489109" target="_blank" rel="noopener">Gonzalez-Bellido et al., PNAS</a> · <a href="https://www.nature.com/articles/nature14045" target="_blank" rel="noopener">Mischiati et al., Nature</a></p>
+</div>
+</div>
+<div class="wrap flight-gallery">
+<figure>
+  <div class="flight-frame">
+    <video id="prey" class="flight-clip" width="936" height="624" aria-label="A dragonfly intercepts a fruit fly in slow motion" aria-describedby="prey-note" poster="assets/flight/prey.jpg" muted playsinline loop preload="none" controls>
+      <source src="assets/flight/prey.webm" type="video/webm">
+      <source src="assets/flight/prey.mp4" type="video/mp4">
+    </video>
+    <button type="button" aria-controls="prey" aria-label="Play prey capture" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+  </div>
+  <figcaption>
+    <div class="flight-title"><h3>Prey capture</h3><span>1,000 fps</span></div>
+    <p id="prey-note">The orange ring tracks the fruit fly until the dragonfly closes in.</p>
+    <p class="source"><a href="https://www.nature.com/articles/nature14045#MOESM501" target="_blank" rel="noopener">Mischiati et al. · HHMI Janelia</a> · Cropped and annotated</p>
+  </figcaption>
+</figure>
+<figure>
+  <div class="flight-frame">
+    <video id="roll" class="flight-clip" width="936" height="624" aria-label="An upside-down dragonfly rolls upright in slow motion" aria-describedby="roll-note" poster="assets/flight/roll.jpg" muted playsinline loop preload="none" controls>
+      <source src="assets/flight/roll.webm" type="video/webm">
+      <source src="assets/flight/roll.mp4" type="video/mp4">
+    </video>
+    <button type="button" aria-controls="roll" aria-label="Play midair recovery" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+  </div>
+  <figcaption>
+    <div class="flight-title"><h3>Midair recovery</h3><span>1,000 fps</span></div>
+    <p id="roll-note">Released upside down, the dragonfly rolls upright as it falls.</p>
+    <p class="source"><a href="https://doi.org/10.6084/m9.figshare.13621724.v1" target="_blank" rel="noopener">Fabian, Zhou &amp; Lin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Cropped excerpt</p>
+  </figcaption>
+</figure>
+</div>
+</section>
+<section class="chapter" id="method"><div class="wrap">
+<div class="kicker">Method</div>
+<div class="row-title"><h2>Learning what to keep</h2><div class="switch" id="mode" role="group" aria-label="Policy phase"><button aria-pressed="true">Training</button><button aria-pressed="false">Inference</button></div></div>
+<p class="lead">A tiny change in gripper alignment can determine the next action. Roll-JEPA is a joint-embedding predictive architecture that learns to predict future visual features. Supervising actions at both ends of the prediction window helps preserve details that matter for control.</p>
+<div class="flow" id="flow">
+<div class="branch"><img src="assets/current.jpg" width="100" height="100" alt="Current LIBERO wrist camera observation"><small>Current frame</small><div class="path"></div><div class="module">Encoder</div><div class="path"></div><div class="token">z<sub>t</sub></div><div class="path"></div><div class="module accent">Action head</div><small id="loss">Action loss</small></div>
+<div class="roll"><span>Shared latent predictor</span><small>16 expert actions · 4 blocks</small><div class="steps"><i>P</i><i>P</i><i>P</i><i>P</i></div><div class="latent">Final latent loss · MSE</div></div>
+<div class="branch target"><img src="assets/future.jpg" width="100" height="100" alt="Future wrist observation after the expert actions"><small>Future frame</small><div class="path"></div><div class="module">Encoder</div><div class="path"></div><div class="token">z<sub>t+h</sub></div><div class="path"></div><div class="module accent">Action head</div><small>Action loss</small></div>
+<div class="inference-only"><span>Predicted action chunk</span><div class="action-strip"></div><small>Execute the first 9 actions, then observe again.</small></div>
+</div>
+<div class="flow-copy" aria-live="polite"><p id="mode-note">On LIBERO, one encoder and one action head serve both frames. A lightweight predictor reuses the same dynamics model for four short updates, each covering four expert actions. Only the final prediction is supervised. Gradients reach both embeddings without a separate target network or an explicit anti-collapse loss.</p><div class="method-links"><button class="text-link" data-overview><svg><use href="#play"/></svg>30-second overview</button><a class="text-link" href="assets/architecture.pdf" target="_blank" rel="noopener"><svg><use href="#doc"/></svg>Architecture PDF</a></div></div>
+</div></section>
+<section class="chapter" id="results"><div class="wrap">
+<div class="kicker">Results</div>
+<div class="row-title"><h2>Five benchmarks, one method</h2>
+<div class="summary-links"><a class="text-link" href="assets/highlights.png" target="_blank" rel="noopener">Highlights (PNG)</a><a class="text-link" href="assets/results.pdf" target="_blank" rel="noopener">Full results (PDF)</a></div></div>
+<p class="lead">We train a separate policy for each environment. The augmented LIBERO checkpoint also runs on LIBERO-Plus without further training.</p>
+<div class="result-nav" id="bench" role="group" aria-label="Choose a benchmark for the full breakdown"></div>
+<div class="benchmark" aria-live="polite" aria-atomic="true">
+<div><strong id="score"></strong><h3 id="scope"></h3><p id="protocol"></p></div>
+<div id="scores"></div></div>
+<section class="physical" id="real-world" aria-labelledby="robot-title">
+<div class="kicker">Real-world evaluation</div>
+<div class="robot-head"><h2 id="robot-title">Precision manipulation</h2>
+<div class="summary"><span>Mean success</span><b>61%</b><i>to</i><strong>72%</strong></div></div>
+<p class="lead">With future prediction, the robot completed <b>11 more trials out of 100</b>. We tested each policy 50 times per task on an AgileX PiPER arm with two external cameras and a 30 Hz controller.</p>
+<div class="robot-demos">
+<article class="robot-task" aria-labelledby="plug-title">
+<div class="task-name"><h3 id="plug-title">Plug insertion</h3><span>600 training demos</span></div>
+<p>Align a Lightning plug with its port and insert it.</p>
+<div class="trial-comparison" data-task="plug"></div>
+<div class="real-player" id="plug-player"></div>
+<div id="plug-frames" class="robot-frames" aria-label="Plug insertion, in chronological order"><img src="assets/robot/insert-0.jpg" loading="lazy" decoding="async" alt="Plug insertion, frame 1 of 4" width="1920" height="1080"><img src="assets/robot/insert-1.jpg" loading="lazy" decoding="async" alt="Plug insertion, frame 2 of 4" width="1920" height="1080"><img src="assets/robot/insert-2.jpg" loading="lazy" decoding="async" alt="Plug insertion, frame 3 of 4" width="1920" height="1080"><img src="assets/robot/insert-3.jpg" loading="lazy" decoding="async" alt="Plug insertion, frame 4 of 4" width="1920" height="1080"></div>
+</article>
+<article class="robot-task" aria-labelledby="block-title">
+<div class="task-name"><h3 id="block-title">Block stacking</h3><span>400 training demos</span></div>
+<p>Stack one 9 mm wooden cube on another.</p>
+<div class="trial-comparison" data-task="block"></div>
+<div class="real-player" id="block-player"></div>
+<div id="block-frames" class="robot-frames" aria-label="Block stacking, in chronological order"><img src="assets/robot/stack-0.jpg" loading="lazy" decoding="async" alt="Block stacking, frame 1 of 4" width="1920" height="1080"><img src="assets/robot/stack-1.jpg" loading="lazy" decoding="async" alt="Block stacking, frame 2 of 4" width="1920" height="1080"><img src="assets/robot/stack-2.jpg" loading="lazy" decoding="async" alt="Block stacking, frame 3 of 4" width="1920" height="1080"><img src="assets/robot/stack-3.jpg" loading="lazy" decoding="async" alt="Block stacking, frame 4 of 4" width="1920" height="1080"></div>
+</article>
+</div>
+</section>
+</div></section>
+<section class="chapter" id="demos"><div class="wrap">
+<div class="kicker">Simulation demos</div>
+<div class="row-title"><h2 id="movie-title">DexJoCo</h2><div class="switch" id="movie-nav" role="group" aria-label="Demo video" hidden></div></div>
+<p class="lead" id="movie-details">Compare a successful rollout (left) with a failure (right) for each task. Across all 300 trials, the 28M policy achieved 64.3% success.</p>
+<div class="demo-layout">
+<div id="demo-player"></div>
+<div id="movie-chapters" role="group" aria-label="Jump to a task" hidden></div>
+</div>
+</div></section>
+<section class="chapter" id="attention"><div class="wrap">
+<div class="kicker">RoboTwin 2.0</div>
+<div class="atlas-head"><div><h2>Where does the policy attend?</h2>
+<p class="lead">Compare each camera frame with its attention map, averaged over layers 1–4.</p></div>
+<div class="chooser"><label class="task-lab" for="task">Task <span>50 tasks</span></label>
+<div class="select"><select id="task" aria-controls="sheets"></select></div></div></div>
+<div id="sheets" role="group" aria-label="Camera frames and attention maps" aria-live="polite" aria-busy="true"></div>
+<div class="legend-strip"><span>Attention relative to uniform</span>
+<div class="scale"><img src="assets/attention/legend.png" width="768" height="1" alt=""><div><span>≤1×</span><span>2×</span><span>4×</span><span>≥8×</span></div></div></div>
+</div></section>
+<section class="chapter" id="analysis"><div class="wrap">
+<div class="kicker">Analysis</div><h2>Does compression preserve control?</h2>
+<div class="evidence">
+<div><p>With a ViT trained from scratch, four-step future prediction reduces the effective rank of the feature covariance by <b>79%</b>, from 234.28 to 49.85. The visual token still has 384 dimensions. LIBERO success rises from <b>88.78% to 92.95%</b>, a gain of 4.17 percentage points.</p>
+<p class="subtle">All ViT variants use a 16-action horizon. Scores average checkpoints at epochs 36, 40 and 44.</p><p style="margin-top:20px">Does this help under perturbations? In a separate ResNet-18 study, adding future prediction raises LIBERO-Plus success from <b>69.1% to 79.0%</b>. Stopping gradients at the future target brings it down to 69.9%.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Prediction</th><th>LIBERO</th><th>Long</th></tr></thead><tbody><tr><td>No future loss</td><td>88.78%</td><td>70.60%</td></tr><tr><td>Direct · 1 × 16</td><td>92.37%</td><td>79.20%</td></tr><tr><td>2 × 8</td><td>91.92%</td><td>80.33%</td></tr><tr class="ours"><td>Roll-JEPA · 4 × 4</td><td>92.95%</td><td>83.47%</td></tr><tr><td>8 × 2</td><td>92.75%</td><td>81.47%</td></tr></tbody></table></div>
+</div>
+<div class="rank-note">
+<div><div class="pc-grid" aria-hidden="true"></div><strong>32<span> / 384</span></strong><small>8.3% of principal components retained</small></div>
+<div><h3>How much of the visual token is enough?</h3>
+<p>We kept the top 32 principal components and reconstructed the token for the original action head, without retraining. Roll-JEPA succeeded in <b>113 of 120 trials (94.17%)</b>.</p>
+<div class="tablewrap"><table aria-label="Closed-loop LIBERO successes out of 120 trials"><thead><tr><th>Policy</th><th>Full token</th><th>32 PCs</th></tr></thead><tbody>
+<tr class="ours"><td>Roll-JEPA</td><td>108 / 120</td><td>113 / 120</td></tr>
+<tr><td>No future prediction</td><td>103 / 120</td><td>73 / 120</td></tr>
+</tbody></table></div>
+<p class="subtle">This separate closed-loop test used the same 120 trials across 40 LIBERO tasks for both ViT policies at epoch 44.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="credits"><a class="brand" href="#overview"><img width="44" height="36" src="assets/brand.png" alt=""><img src="assets/wordmark.svg" width="105" height="18" alt="Roll-JEPA"></a><span>Tianjin University · HKUST · Shenzhen University of Advanced Technology</span></div><div><a href="assets/Roll-JEPA.pdf" target="_blank" rel="noopener">Paper draft</a><a href="https://github.com/teee000/Roll-JEPA" target="_blank" rel="noopener">Code</a><a href="https://modelscope.cn/models/yangfan97/roll_jepa_libero/files" target="_blank" rel="noopener">LIBERO data</a><a href="#overview">Back to top</a></div></div></footer>
+<dialog id="overview-player" aria-labelledby="film-title">
+<div class="film-head"><span id="film-title">Roll-JEPA · Research overview</span><button aria-label="Close overview" id="close-film"><svg><use href="#close"/></svg></button></div>
+<div id="screen"></div>
+<div class="playbar"><button id="film-toggle" aria-label="Pause overview"><svg><use href="#pause"/></svg></button><input id="film-time" aria-label="Overview playback position" type="range" min="0" max="30" step="0.05" value="0"><output id="stamp">0:00 / 0:30</output></div>
+</dialog>
+</body>
+</html>
