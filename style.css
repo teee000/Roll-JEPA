@@ -427,6 +427,8 @@ video{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;ba
 .metrics>a:first-child svg{flex-shrink:0}
 .metrics a:first-child p{white-space:normal}
 @media(min-width:691px) and (max-width:775px){.metrics>a:first-child svg{display:none}}
+.affiliation{display:flex;flex-wrap:nowrap;align-items:baseline;gap:clamp(10px,1.3vw,18px);max-width:100%;font-size:.84rem;line-height:1.5}
+.affiliation span{white-space:nowrap}
 .corresponding{margin-top:8px;color:#b2b3ba;font-size:.8rem;line-height:1.5}
 .author-emails{display:grid;gap:2px;margin-top:5px;max-width:460px;color:#b2b3ba;font-size:.8rem;line-height:1.55}
 .author-emails span{white-space:nowrap}
